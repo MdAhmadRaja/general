@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Placement</title>
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+    .go-back {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      font-size: 24px;
+      color: black;
+      cursor: pointer;
+    }
+    .container {
+      display: flex;
+      height: 100vh;
+    }
+    .sidebar {
+      width: 200px;
+      background-color: #1e293b;
+      color: white;
+      padding-top: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+    .sidebar button {
+      width: 90%;
+      padding: 10px;
+      background-color: transparent;
+      border: 1px solid #94a3b8;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .sidebar button:hover {
+      background-color: #334155;
+    }
+    .main {
+      flex: 1;
+      padding: 50px;
+      overflow-y: auto;
+    }
+    .section {
+      display: none;
+    }
+    .section.active {
+      display: block;
+    }
+    h2 {
+      color: #0f172a;
+    }
+    p {
+      color: #475569;
+    }
+    .download-container {
+      display: flex;
+      gap: 50px;
+      margin-top: 20px;
+    }
+    .download-section {
+      background-color: #e2e8f0;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .download-section img {
+      width: 60px;
+      margin-bottom: 10px;
+    }
+    .download-section a {
+      display: inline-block;
+      margin-top: 5px;
+      text-decoration: none;
+      color: #1d4ed8;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="go-back" onclick="goHome()">🡸 Back</div>
+
+<div class="container">
+  <div class="sidebar">
+    <button onclick="showSection('dsa')">DSA</button>
+    <button onclick="showSection('oops')">OOPS</button>
+    <button onclick="showSection('dbms')">DBMS</button>
+    <button onclick="showSection('sql')">SQL</button>
+    <button onclick="showSection('os')">OS</button>
+    <button onclick="showSection('networking')">Networking</button>
+  </div>
+
+  <div class="main">
+    <div class="section active" id="dsa">
+      <h2>📘 Data Structures & Algorithms</h2>
+      <p>DSA enhances your problem-solving ability. It's crucial for placement and technical interviews, especially in product-based companies.</p>
+      <div class="download-container">
+        <div class="download-section">
+          <img th:src="@{/vid/download2.png}" alt="Notes Icon"><br>
+          <a th:href="@{/notes-placement/dsaz.zip}" download>Notes</a>
+        </div>
+        <div class="download-section">
+          <img th:src="@{/vid/practice.png}" alt="Practice Icon"><br>
+          <a th:href="@{/practice/dsa-practice.pdf}" download>Practice</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="oops">
+      <h2>📙 Object-Oriented Programming (OOPS)</h2>
+      <p>OOPS focuses on designing reusable, modular, and efficient code. Commonly asked in interviews: concepts like Inheritance, Polymorphism, Abstraction, and Encapsulation.</p>
+      <div class="download-container">
+        <div class="download-section">
+          <img th:src="@{/vid/download2.png}" alt="Notes Icon"><br>
+          <a th:href="@{/notes-placement/oopsz.zip}" download>Notes</a>
+        </div>
+        <div class="download-section">
+          <img th:src="@{/vid/practice.png}" alt="Practice Icon"><br>
+          <a th:href="@{/practice/oops-practice.pdf}" download>Practice</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="dbms">
+      <h2>📕 Database Management Systems (DBMS)</h2>
+      <p>DBMS is vital for understanding data organization, normalization, transactions, and relational models.</p>
+      <div class="download-container">
+        <div class="download-section">
+          <img th:src="@{/vid/download2.png}" alt="Notes Icon"><br>
+          <a th:href="@{/notes-placement/dbmsz.zip}" download>Notes</a>
+        </div>
+        <div class="download-section">
+          <img th:src="@{/vid/practice.png}" alt="Practice Icon"><br>
+          <a th:href="@{/practice/dbms-practice.pdf}" download>Practice</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="sql">
+      <h2>📗 Structured Query Language (SQL)</h2>
+      <p>SQL is essential for querying databases. Learn commands like SELECT, INSERT, UPDATE, DELETE, JOINs, GROUP BY, and HAVING.</p>
+      <div class="download-container">
+        <div class="download-section">
+          <img th:src="@{/vid/download2.png}" alt="Notes Icon"><br>
+          <a th:href="@{/notes-placement/sqlz.zip}" download>Notes</a>
+        </div>
+        <div class="download-section">
+          <img th:src="@{/vid/practice.png}" alt="Practice Icon"><br>
+          <a th:href="@{/practice/sql-practice.pdf}" download>Practice</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="os">
+      <h2>📓 Operating System (OS)</h2>
+      <p>Learn process management, scheduling, memory management, deadlocks, and file systems. OS forms the foundation of system-level programming.</p>
+      <div class="download-container">
+        <div class="download-section">
+          <img th:src="@{/vid/download2.png}" alt="Notes Icon"><br>
+          <a th:href="@{/notes-placement/ossz.zip}" download>Notes</a>
+        </div>
+        <div class="download-section">
+          <img th:src="@{/vid/practice.png}" alt="Practice Icon"><br>
+          <a th:href="@{/practice/os-practice.pdf}" download>Practice</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="networking">
+      <h2>📔 Computer Networking</h2>
+      <p>Important for understanding communication systems, protocols (TCP/IP), OSI model, routing, and addressing.</p>
+      <div class="download-container">
+        <div class="download-section">
+          <img th:src="@{/vid/download2.png}" alt="Notes Icon"><br>
+          <a th:href="@{/notes-placement/networkingz.zip}" download>Notes</a>
+        </div>
+        <div class="download-section">
+          <img th:src="@{/vid/practice.png}" alt="Practice Icon"><br>
+          <a th:href="@{/practice/networking-practice.pdf}" download>Practice</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function goHome() {
+    window.location.href = '/';
+  }
+  function showSection(sectionId) {
+    document.querySelectorAll('.section').forEach(sec => {
+      sec.classList.remove('active');
+    });
+    document.getElementById(sectionId).classList.add('active');
+  }
+</script>
+
+</body>
+</html>

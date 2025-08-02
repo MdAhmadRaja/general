@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Placement</title>
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, maroon, #3a3a3a, #ff7043);
+      background-size: 400% 400%;
+      animation: gradientMove 10s ease infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+    }
+
+    @keyframes gradientMove {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    .container {
+      display: flex;
+      width: 100%;
+      max-width: 1200px;
+      backdrop-filter: blur(15px);
+      background-color: rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+      overflow: hidden;
+    }
+
+    .sidebar {
+      width: 250px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border-right: 2px solid rgba(255,255,255,0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    .sidebar button {
+      width: 100%;
+      margin: 15px 0;
+      padding: 12px;
+      background: transparent;
+      color: #fff;
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .sidebar button:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+      border-color: #fff;
+      transform: scale(1.05);
+    }
+
+    .main {
+      flex: 1;
+      padding: 30px;
+      color: #fff;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    .section h2 {
+      margin-bottom: 20px;
+      font-size: 28px;
+      font-weight: bold;
+      color: #ffcccb;
+    }
+
+    .section p {
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .go-back {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      color: white;
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    .go-back:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      transform: scale(1.05);
+    }
+
+    .download-container {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .download-section {
+      text-align: center;
+      margin-top: 5px;
+      margin: 90px;
+    }
+
+    .download-section img {
+      width: 70px;
+      height: 70px;
+      transition: transform 0.3s ease, filter 0.3s ease;
+      cursor: pointer;
+    }
+
+    .download-section img:hover {
+      transform: scale(1.15) rotate(2deg);
+      filter: drop-shadow(0 0 10px #ffcc00);
+    }
+
+    .download-section a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 18px;
+      display: inline-block;
+      margin-top: 10px;
+      transition: color 0.3s ease;
+    }
+
+    .download-section a:hover {
+      text-decoration: underline;
+      color: #ffd700;
+    }
+  </style>
+</head>
+<body>
+
+<div class="go-back" onclick="goHome()">🡸 Back</div>
+
+<div class="container">
+  <div class="sidebar">
+    <button onclick="showSection('dsa')">DSA</button>
+    <button onclick="showSection('oops')">OOPS</button>
+    <button onclick="showSection('dbms')">DBMS</button>
+    <button onclick="showSection('sql')">SQL</button>
+    <button onclick="showSection('os')">OS</button>
+    <button onclick="showSection('networking')">Networking</button>
+  </div>
+
+  <div class="main">
+    
+    <!-- DSA Section -->
+    <div class="section active" id="dsa">
+      <h2>📘 Data Structures & Algorithms</h2>
+      <p>DSA enhances your problem-solving ability. It's crucial for placement and technical interviews, especially in product-based companies. Core areas include arrays, linked lists, trees, graphs, and dynamic programming.</p>
+      <div class="download-container">
+        <div class="download-section">
+          <img src="vid/download2.png" alt="Notes Icon"><br>
+          <a href="notes-placement/dsaz.zip" download>Notes</a>
+        </div>
+        <div class="download-section">
+          <img src="vid/practice.png" alt="Practice Icon"><br>
+          <a href="practice/dsa-practice.pdf" download>Practice</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- OOPS Section -->
+    <div class="section" id="oops">
+      <h2>🧠 Object-Oriented Programming</h2>
+      <p>OOPS is the heart of many programming languages. Master concepts like classes, objects, inheritance, encapsulation, abstraction, and polymorphism for clean and modular code.</p>
+      <div class="download-container">
+        <div class="download-section">
+          <img src="vid/download2.png" alt="Notes Icon"><br>
+          <a href="notes-placement/oopsz.zip" download>Notes</a>
+        </div>
+        <div class="download-section">
+          <img src="vid/practice.png" alt="Practice Icon"><br>
+          <a href="practice/oops-practice.pdf" download>Practice</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- DBMS Section -->
+    <div class="section" id="dbms">
+      <h2>🗂️ Database Management System</h2>
+      <p>DBMS allows efficient data management. Learn ER models, relational schemas, normalization, indexing, transactions, and ACID properties. It's a favorite in interviews for system design questions.</p>
+      <div class="download-container">
+        <div class="download-section">
+          <img src="vid/download2.png" alt="Notes Icon"><br>
+          <a href="notes-placement/dbms/dbms_notes.pdf" download>Notes</a>
+        </div>
+        <div class="download-section">
+          <img src="vid/practice.png" alt="Practice Icon"><br>
+          <a href="practice/dbms-practice.pdf" download>Practice</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- SQL Section -->
+    <div class="section" id="sql">
+      <h2>🧾 Structured Query Language</h2>
+      <p>SQL is the language of databases. Learn SELECT, INSERT, UPDATE, DELETE, JOINs, GROUP BY, and subqueries. SQL is used in every backend/data-related role.</p>
+      <div class="download-container">
+        <div class="download-section">
+          <img src="vid/download2.png" alt="Notes Icon"><br>
+          <a href="notes-placement/sql/SQL Handwritten Notes.pdf" download>Notes</a>
+        </div>
+        <div class="download-section">
+          <img src="vid/practice.png" alt="Practice Icon"><br>
+          <a href="practice/sql-practice.pdf" download>Practice</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- OS Section -->
+    <div class="section" id="os">
+      <h2>💻 Operating System</h2>
+      <p>OS topics like CPU scheduling, memory management, process synchronization, and file systems are essential for understanding how systems work under the hood.</p>
+      <div class="download-container">
+        <div class="download-section">
+          <img src="vid/download2.png" alt="Notes Icon"><br>
+          <a href="notes-placement/os/operating_system.pdf" download>Notes</a>
+        </div>
+        <div class="download-section">
+          <img src="vid/practice.png" alt="Practice Icon"><br>
+          <a href="practice/os-practice.pdf" download>Practice</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Networking Section -->
+    <div class="section" id="networking">
+      <h2>🌐 Computer Networking</h2>
+      <p>Networking includes OSI model, TCP/IP stack, IP addressing, routing, DNS, HTTP vs HTTPS, and firewalls. It's essential for backend and DevOps roles.</p>
+      <div class="download-container">
+        <div class="download-section">
+          <img src="vid/download2.png" alt="Notes Icon"><br>
+          <a href="notes-placement/cn/computer_networking.pdf" download>Notes</a>
+        </div>
+        <div class="download-section">
+          <img src="vid/practice.png" alt="Practice Icon"><br>
+          <a href="practice/networking-practice.pdf" download>Practice</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // This function is triggered when user clicks the back button
+  function goHome() {
+    window.location.href = 'index.html'; // Adjust if your home page URL is different
+  }
+
+  // This toggles visible section
+  function showSection(sectionId) {
+    document.querySelectorAll('.section').forEach(sec => {
+      sec.classList.remove('active');
+    });
+    document.getElementById(sectionId).classList.add('active');
+  }
+
+  // OPTIONAL: This fetches dynamic content from Spring Boot (if backend is used)
+  async function fetchNotesData() {
+    try {
+      const response = await fetch('/api/notes'); // your Spring controller endpoint
+      const data = await response.json();
+
+      // Iterate through sections and update file links
+      for (const section of data) {
+        const notesAnchor = document.querySelector(`#${section.id} a[href*='Notes']`);
+        const practiceAnchor = document.querySelector(`#${section.id} a[href*='Practice']`);
+        if (notesAnchor) notesAnchor.href = section.notesUrl;
+        if (practiceAnchor) practiceAnchor.href = section.practiceUrl;
+      }
+    } catch (error) {
+      console.error("Error fetching notes data from server:", error);
+    }
+  }
+
+  // Call fetchNotesData if backend is being used
+  // fetchNotesData();
+</script>
+
+</body>
+</html>

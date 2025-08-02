@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>EduNext</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .glow-text {
+      font-size: 3.5rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: transparent;
+      -webkit-text-stroke: 1.5px #11b2bb;
+      text-shadow:
+        0 0 6px #072223,
+        0 0 12px #12d9e0,
+        0 0 18px #00f7ff,
+        0 0 24px #00f7ff;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .section-cards {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px;
+      padding: 60px 20px;
+      background: linear-gradient(135deg, #1e1e2f, #0f172a, #1f2937, #2c3e50, #1a1a2e);
+      z-index: 1;
+    }
+
+    .section-cards::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), transparent);
+      z-index: -1;
+    }
+
+    .card {
+      background: rgba(0, 0, 50, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 40px 25px;
+      width: 300px;
+      text-align: center;
+      transition: 0.3s ease;
+      box-shadow: 0 0 10px rgba(0, 180, 216, 0.1);
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(245, 11, 81, 0.4);
+    }
+
+    .card i {
+      font-size: 50px;
+      color: #00b4d8;
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      font-size: 22px;
+      margin-bottom: 20px;
+      color: #fff;
+    }
+
+    .explore-btn {
+      padding: 10px 25px;
+      font-size: 14px;
+      background: transparent;
+      color: #00b4d8;
+      border: 2px solid #00b4d8;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+
+    .explore-btn:hover {
+      background: #00b4d8;
+      color: #fff;
+      box-shadow: 0 0 12px #00b4d8;
+    }
+
+    .footer-link:hover {
+      color: #00f0ff;
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 768px) {
+      .glow-text {
+        font-size: 2rem;
+      }
+
+      .section-cards {
+        gap: 20px;
+      }
+
+      .card {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-950 text-white font-sans">
+
+  <!-- Header -->
+  <header class="p-6 flex justify-between items-center bg-gray-900 sticky top-0 shadow-lg z-50 flex-wrap gap-4">
+    <!-- Logo and Title -->
+    <h1 class="text-2xl font-extrabold flex items-center gap-3">
+      <img src="vid/elogo.png" alt="EduNext Logo" class="w-10 h-10 rounded-full border-2 border-blue-400 shadow-md" />
+      <span class="bg-gradient-to-r from-blue-400 to-teal-300 text-transparent bg-clip-text drop-shadow-md tracking-wide">
+        EduNext
+      </span>
+    </h1>
+
+    <!-- Search Bar -->
+    <div class="flex-grow max-w-md mx-auto w-full">
+      <input
+        id="searchInput"
+        type="text"
+        placeholder="Search topics, features, etc..."
+        class="w-full px-4 py-2 rounded-full border-2 border-transparent focus:outline-none focus:ring-2 focus:ring-cyan-400 transition duration-300 text-black bg-white placeholder-gray-500 shadow-lg"
+      />
+    </div>
+
+    <!-- Navigation -->
+    <nav class="flex gap-6 items-center text-gray-300 font-medium text-sm sm:text-base">
+      <a href="#" class="hover:text-blue-400 transition">Home</a>
+      <a href="coding-lab.html" class="hover:text-blue-400 transition">Coding Lab</a>
+      <a href="discussion.html" class="hover:text-blue-400 transition">Feedback</a>
+      <a href="contact.html" class="hover:text-blue-400 transition">Contact</a>
+      <div id="userSection"></div>
+    </nav>
+  </header>
+
+  <!-- Fullscreen Video Section -->
+  <section id="video-section" class="relative h-screen w-full overflow-hidden">
+    <video autoplay muted loop playsinline class="absolute w-full h-full object-cover">
+      <source src="vid/vidnext.webm" type="video/mp4" />
+    </video>
+    <div class="absolute inset-0 bg-black/50 flex flex-col justify-center items-center text-center px-4">
+      <div class="max-w-2xl px-4 py-6 rounded-xl">
+        <h2 class="glow-text text-3xl md:text-4xl font-bold mb-2 text-white">Welcome to EduNext</h2>
+        <p class="text-lg text-gray-200 italic">Empowering you to reach your goals with the right resources and guidance.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cards Section -->
+  <section class="section-cards">
+    <div class="card">
+      <h2><span style="font-size: 40px;">👨‍💻</span></h2>
+      <h2><b>Semester Material</b></h2>
+      <a href="semester-library.html" class="explore-btn">Begin</a>
+    </div>
+    <div class="card">
+      <h2><span style="font-size: 40px;">🤖</span></h2>
+      <h2><b>Placement Preparation</b></h2>
+      <a href="competitive-coding.html" class="explore-btn">Begin</a>
+    </div>
+    <div class="card">
+      <h2><span style="font-size: 40px;">🗳️</span></h2>
+      <h2><b>Discussion</b></h2>
+      <a href="discussion.html" class="explore-btn">Join</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 py-8 text-center border-t border-gray-800">
+    <div class="text-gray-400 text-sm mb-4">© 2025 StudyBuddy | Learn, Connect, Achieve 🚀</div>
+    <div class="flex justify-center gap-6 text-blue-400 text-lg flex-wrap">
+      <a href="https://www.instagram.com/edu_nest_12/" target="_blank" rel="noopener noreferrer" class="transition-transform hover:scale-110 footer-link">Instagram</a>
+      <a href="https://www.linkedin.com/in/edu-nest12" target="_blank" rel="noopener noreferrer" class="transition-transform hover:scale-110 footer-link">LinkedIn</a>
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="transition-transform hover:scale-110 footer-link">GitHub</a>
+      <a href="mailto:edunest.platform@gmail.com" class="transition-transform hover:scale-110 footer-link">Email</a>
+      <a href="tel:+911234567890" class="transition-transform hover:scale-110 footer-link">Call</a>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    const input = document.getElementById('searchInput');
+    input.addEventListener('input', async () => {
+      const q = input.value.trim();
+      if (q.length < 2) return;
+      try {
+        const res = await fetch(`http://localhost:8080/api/subjects/search?q=${encodeURIComponent(q)}`);
+        const subjects = await res.json();
+        console.log('Suggestions:', subjects);
+      } catch (err) {
+        console.error('Search failed:', err);
+      }
+    });
+
+    // ✅ Profile/Login toggle logic
+    const userSection = document.getElementById("userSection");
+    const loggedInUser = localStorage.getItem("loggedInUser");
+
+    if (loggedInUser) {
+      userSection.innerHTML = `
+        <div class="relative group cursor-pointer">
+          <img src="profilepic2.jpg" alt="Profile" class="w-8 h-8 rounded-full border-2 border-cyan-400" />
+          <div class="absolute top-10 left-1/2 transform -translate-x-1/2 bg-white text-black text-xs px-2 py-1 rounded shadow-md hidden group-hover:block z-10">
+            ${loggedInUser}
+          </div>
+        </div>
+      `;
+    } else {
+      userSection.innerHTML = `<a href="login.html" class="hover:text-blue-400 transition">Login</a>`;
+    }
+  </script>
+
+</body>
+</html>

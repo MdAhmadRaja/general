@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Semester</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: linear-gradient(135deg, #333333, #666666, #ffcc00, #1a1a1a);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-attachment: fixed;
+    }
+    h1 {
+      text-align: center;
+      padding: 20px;
+      color: #fff;
+      text-shadow: 1px 1px 4px #000;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 30px;
+      padding: 40px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .semester {
+      background: #aaa;
+      border-radius: 20px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.3s ease, border 0.3s ease;
+    }
+    .semester:hover {
+      transform: scale(1.05);
+      border: 3px dashed #ffeb3b;
+    }
+    .semester i {
+      font-size: 48px;
+      margin-bottom: 12px;
+      color: #311b92;
+    }
+    .semester-name {
+      font-weight: bold;
+      font-size: 20px;
+      color: #212121;
+    }
+    .subject-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(6px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+    }
+    .subject-box {
+      background: #fffde7;
+      padding: 30px;
+      border-radius: 16px;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      text-align: center;
+    }
+    .subject-box h2 {
+      margin-bottom: 20px;
+      color: #d84315;
+    }
+    .subject-box a {
+      display: block;
+      margin: 10px 0;
+      padding: 10px 15px;
+      background: #ffcc80;
+      border: none;
+      border-radius: 10px;
+      text-decoration: none;
+      color: #000;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    .subject-box a:hover {
+      background: #ffb74d;
+    }
+    .close-btn {
+      margin-top: 15px;
+      color: #e53935;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    @media screen and (max-width: 768px) {
+      .container {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(4, 1fr);
+      }
+    }
+    @media screen and (max-width: 500px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+    .back-arrow {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      z-index: 1001;
+      font-size: 24px;
+      color: #00b4d8;
+      text-decoration: none;
+      transition: 0.3s ease;
+    }
+    .back-arrow:hover {
+      color: #fff;
+      transform: scale(1.2);
+    }
+  </style>
+</head>
+<body>
+
+<a href="index.html" class="back-arrow" title="Go back to homepage">
+  <i class="fas fa-arrow-left"></i>
+</a>
+
+<h1>📘 Download Your Semester Notes</h1>
+
+<div class="container">
+  <div class="semester" onclick="showSubjects(1)">
+    <i class="fas fa-file-alt"></i>
+    <div class="semester-name">Semester 1</div>
+  </div>
+  <div class="semester" onclick="showSubjects(2)">
+    <i class="fas fa-file-alt"></i>
+    <div class="semester-name">Semester 2</div>
+  </div>
+  <div class="semester" onclick="showSubjects(3)">
+    <i class="fas fa-file-alt"></i>
+    <div class="semester-name">Semester 3</div>
+  </div>
+  <div class="semester" onclick="showSubjects(4)">
+    <i class="fas fa-file-alt"></i>
+    <div class="semester-name">Semester 4</div>
+  </div>
+  <div class="semester" onclick="showSubjects(5)">
+    <i class="fas fa-file-alt"></i>
+    <div class="semester-name">Semester 5</div>
+  </div>
+  <div class="semester" onclick="showSubjects(6)">
+    <i class="fas fa-file-alt"></i>
+    <div class="semester-name">Semester 6</div>
+  </div>
+  <div class="semester" onclick="showSubjects(7)">
+    <i class="fas fa-file-alt"></i>
+    <div class="semester-name">Semester 7</div>
+  </div>
+  <div class="semester" onclick="showSubjects(8)">
+    <i class="fas fa-file-alt"></i>
+    <div class="semester-name">Semester 8</div>
+  </div>
+</div>
+
+<!-- Subject Modal -->
+<div class="subject-overlay" id="overlay">
+  <div class="subject-box">
+    <h2 id="subject-title">Semester Subjects</h2>
+    <div id="subject-links"></div>
+    <div class="close-btn" onclick="closeSubjects()">Close</div>
+  </div>
+</div>
+
+<script>
+  const subjectData = {
+    1: [
+      { code: "CHE110", url: "sem-notes/Sub/lpu-cse-master/zipped/sem1_sub1.zip" },
+      { code: "CSE111", url: "pdfs/sem1/CSE111.pdf" },
+      { code: "CSE326", url: "pdfs/sem1/CSE326.pdf" },
+      { code: "ECE249", url: "pdfs/sem1/ECE249.pdf" },
+      { code: "ECE279", url: "pdfs/sem1/ECE279.pdf" },
+      { code: "INT108", url: "pdfs/sem1/INT108.pdf" },
+      { code: "MTH174", url: "pdfs/sem1/MTH174.pdf" },
+      { code: "PES318", url: "pdfs/sem1/PES318.pdf" }
+    ],
+    2: [
+      { code: "CSE101", url: "sem-notes/Sub/lpu-cse-master/zipped/cse101.zip" },
+      { code: "CSE121", url: "pdfs/sem2/CSE121.pdf" },
+      { code: "CSE320", url: "sem-notes/Sub/lpu-cse-master/zipped/cse320.zip" },
+      { code: "INT306", url: "pdfs/sem2/INT306.pdf" },
+      { code: "MEC135", url: "pdfs/sem2/MEC135.pdf" },
+      { code: "MTH401", url: "sem-notes/Sub/lpu-cse-master/zipped/math401.zip" },
+      { code: "PEL121", url: "pdfs/sem2/PEL121.pdf" },
+      { code: "PHY110", url: "pdfs/sem2/PHY110.pdf" }
+    ],
+    3: [
+      { code: "CSE202", url: "sem-notes/Sub/lpu-cse-master/zipped/cse202.zip" },
+      { code: "CSE205", url: "sem-notes/Sub/lpu-cse-master/zipped/cse205.zip" },
+      { code: "CSE211", url: "sem-notes/Sub/lpu-cse-master/zipped/cse211.zip" },
+      { code: "CSE307", url: "pdfs/sem3/CSE307.pdf" },
+      { code: "CSE316", url: "sem-notes/Sub/lpu-cse-master/zipped/cse316.zip" },
+      { code: "CSE325", url: "sem-notes/Sub/lpu-cse-master/zipped/cse325.zip" },
+      { code: "GEN231", url: "pdfs/sem3/GEN231.pdf" },
+      { code: "PEL132", url: "pdfs/sem3/PEL132.pdf" }
+    ],
+    4: [
+      { code: "CSE310", url: "sem-notes/Sub/lpu-cse-master/zipped/cse310.zip" },
+      { code: "PEA305", url: "sem-notes/Sub/lpu-cse-master/zipped/pea305.zip" },
+      { code: "CSE408", url: "sem-notes/Sub/lpu-cse-master/zipped/cse408.zip" },
+      { code: "INT217", url: "sem-notes/Sub/lpu-cse-master/zipped/int217r.zip" },
+      { code: "INT232", url: "sem-notes/Sub/lpu-cse-master/zipped/int232.zip" },
+      { code: "INT426", url: "pdfs/sem4/INT426.pdf" },
+      { code: "MTH302", url: "sem-notes/Sub/lpu-cse-master/zipped/mth302.zip" }
+    ],
+    5: [
+      { code: "CSE224", url: "sem-notes/Sub/lpu-cse-master/zipped/cse224.zip" },
+      { code: "CSE443", url: "pdfs/sem5/CSE443.pdf" },
+      { code: "CSE322", url: "sem-notes/Sub/lpu-cse-master/zipped/cse322.zip" },
+      { code: "INT233", url: "pdfs/sem5/INT233.pdf" },
+      { code: "INT234", url: "pdfs/sem5/INT234.pdf" },
+      { code: "PEA306", url: "sem-notes/Sub/lpu-cse-master/zipped/pea306.zip" },
+      { code: "PEV113", url: "pdfs/sem5/PEV113.pdf" }
+    ],
+    6: [
+      { code: "CSE225", url: "pdfs/sem6/CSE225.pdf" },
+      { code: "CSE332", url: "pdfs/sem6/CSE332.pdf" },
+      { code: "CSE357", url: "pdfs/sem6/CSE357.pdf" },
+      { code: "CSE393", url: "pdfs/sem6/CSE393.pdf" },
+      { code: "INT312", url: "pdfs/sem6/INT312.pdf" },
+      { code: "PES319", url: "sem-notes/Sub/lpu-cse-master/zipped/pes319.zip" }
+    ],
+    7: [
+      { code: "CSE339", url: "pdfs/sem7/CSE339.pdf" },
+      { code: "INT422", url: "pdfs/sem7/INT422.pdf" },
+      { code: "CSE436", url: "pdfs/sem7/CSE436.pdf" }
+    ],
+    8: [
+      { code: "CSE435", url: "pdfs/sem8/CSE435.pdf" },
+      { code: "CSE439", url: "pdfs/sem8/CSE439.pdf" },
+      { code: "CAP562", url: "sem-notes/Sub/lpu-cse-master/zipped/CAP562.zip" }
+    ]
+  };
+
+  function showSubjects(sem) {
+    const subjects = subjectData[sem] || [];
+    const subjectContainer = document.getElementById("subject-links");
+    subjectContainer.innerHTML = "";
+
+    subjects.forEach(subject => {
+      const a = document.createElement("a");
+      a.href = subject.url;
+      a.download = "";
+      a.textContent = subject.code;
+      subjectContainer.appendChild(a);
+    });
+
+    document.getElementById("subject-title").textContent = `Semester ${sem} Subjects`;
+    document.getElementById("overlay").style.display = "flex";
+  }
+
+  function closeSubjects() {
+    document.getElementById("overlay").style.display = "none";
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signup - EduNext</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .bg-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    .signup-container {
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(12px);
+      border-radius: 1rem;
+      padding: 2rem;
+      width: 90%;
+      max-width: 500px;
+      margin: auto;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.6);
+      animation: fadeIn 1.5s ease-in-out;
+      position: relative;
+      transition: all 0.4s ease;
+    }
+
+    .signup-container:hover {
+      border: 3px solid transparent;
+      background-clip: padding-box;
+      animation: fireGlow 1s infinite linear;
+    }
+
+    input::placeholder {
+      color: #bbb;
+      transition: all 0.3s ease;
+    }
+
+    input:focus::placeholder {
+      color: transparent;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #00bcd4;
+      background-color: #1f1f1f;
+      color: #fff;
+    }
+
+    .signup-btn {
+      position: relative;
+      z-index: 1;
+    }
+
+    .signup-btn::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      background: linear-gradient(45deg, #ff6a00, #ff0000, #ffa500, #ff6a00);
+      background-size: 400% 400%;
+      z-index: -1;
+      filter: blur(4px);
+      border-radius: 8px;
+      opacity: 0;
+      transition: opacity 0.3s ease-in-out;
+      animation: fireGlow 2s linear infinite;
+    }
+
+    .signup-btn:hover::before {
+      opacity: 1;
+    }
+
+    .signup-btn:hover {
+      background-color: #ff4500;
+      color: #fff;
+      transform: scale(1.05);
+    }
+
+    .back-arrow {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      font-size: 1.5rem;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .back-arrow:hover {
+      transform: scale(1.1);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes fireGlow {
+      0% { border-color: #ff6a00; }
+      25% { border-color: #ff0000; }
+      50% { border-color: #ffa500; }
+      75% { border-color: #ff4500; }
+      100% { border-color: #ff6a00; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Video -->
+  <video autoplay muted loop class="bg-video">
+    <source src="vid/v2.mp4" type="video/mp4">
+    Your browser does not support HTML5 video.
+  </video>
+
+  <!-- Back Arrow -->
+  <a href="index.html" class="back-arrow">🡰</a>
+
+  <!-- Signup Card -->
+  <div class="flex items-center justify-center h-screen">
+    <div class="signup-container text-white text-center">
+      <h2 class="text-2xl font-bold mb-4">Create Your Account</h2>
+      
+      <form id="signupForm">
+        <input name="email" type="text" placeholder="Set Email" class="w-full px-4 py-2 mb-4 bg-gray-800 border border-gray-600 rounded-md focus:ring-2 ring-cyan-400 transition-all duration-300" required />
+        
+        <input name="password" type="password" placeholder="Set Password" class="w-full px-4 py-2 mb-4 bg-gray-800 border border-gray-600 rounded-md focus:ring-2 ring-cyan-400 transition-all duration-300" required />
+        
+        <button type="submit" class="signup-btn w-full py-2 mt-2 rounded-md font-semibold transition duration-300 ease-in-out">Sign Up</button>
+      </form>
+
+      <p class="mt-4 text-sm text-gray-300">Already have an account? 
+        <a href="login.html" class="text-cyan-400 hover:underline hover:text-white">Login Here</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- JavaScript Fetch Signup Logic -->
+  <script>
+    document.getElementById('signupForm').addEventListener('submit', async function (e) {
+      e.preventDefault(); // Prevent actual form submission
+
+      const email = document.querySelector('input[name="email"]').value;
+      const password = document.querySelector('input[name="password"]').value;
+
+      try {
+        const response = await fetch('http://localhost:8080/api/auth/signup', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded'
+          },
+          body: `email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`
+        });
+
+        const text = await response.text();
+        alert(text); // Show "Signup successful" or "User already exists"
+      } catch (error) {
+        console.error('Signup error:', error);
+        alert("Signup failed. Try again.");
+      }
+    });
+  </script>
+
+</body>
+</html>

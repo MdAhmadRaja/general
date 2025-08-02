@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Connect</title>
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, maroon, #3a3a3a, #ff7043);
+      background-size: 400% 400%;
+      animation: gradientMove 10s ease infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+    }
+
+    @keyframes gradientMove {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    .container {
+      display: flex;
+      width: 100%;
+      max-width: 1200px;
+      backdrop-filter: blur(15px);
+      background-color: rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+      overflow: hidden;
+    }
+
+    .sidebar {
+      width: 250px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border-right: 2px solid rgba(255,255,255,0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    .sidebar button {
+      width: 100%;
+      margin: 15px 0;
+      padding: 12px;
+      background: transparent;
+      color: #fff;
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .sidebar button:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+      border-color: #fff;
+      transform: scale(1.05);
+    }
+
+    .main {
+      flex: 1;
+      padding: 30px;
+      color: #fff;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    .section h2 {
+      margin-bottom: 20px;
+      font-size: 28px;
+      font-weight: bold;
+      color: #ffcccb;
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 10px 15px;
+      margin-bottom: 15px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      background-color: rgba(255, 255, 255, 0.15);
+      color: #fff;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #ddd;
+    }
+
+    .search-bar {
+      display: flex;
+      margin-bottom: 20px;
+    }
+
+    .search-bar input {
+      flex: 1;
+      margin-right: 10px;
+    }
+
+    .rate-content .notes-box {
+      margin-top: 15px;
+      padding: 15px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .notes-box i {
+      font-size: 28px;
+      color: #ffc107;
+    }
+
+    .stars {
+      display: flex;
+      gap: 8px;
+    }
+
+    .stars i {
+      font-size: 24px;
+      cursor: pointer;
+      color: #ccc;
+    }
+
+    .stars i:hover, .stars i.active {
+      color: gold;
+    }
+
+    .submit-btn {
+      background-color: #ff7043;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .submit-btn:hover {
+      background-color: #ff5722;
+    }
+
+    .go-back {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  color: white;
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.go-back:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+  </style>
+</head>
+<body>
+    <div class="go-back" onclick="goHome()">
+  <i class="fas fa-arrow-left">🡸</i> 
+</div>
+
+
+<div class="container">
+  <div class="sidebar">
+    <button onclick="showSection('rate')"><i class="fas fa-star"></i> Rate Content</button>
+    <button onclick="showSection('add')"><i class="fas fa-plus-circle"></i> Add Subject</button>
+  </div>
+
+  <div class="main">
+    <!-- Rate Content Section -->
+    <div class="section rate-content active" id="rate">
+      <h2>📘 Rate Subject Content</h2>
+      <div class="search-bar">
+        <input type="text" placeholder="Search Subject... (Spring handles later)">
+       
+      </div>
+
+      <div class="notes-box">
+        <div><i class="fas fa-book"></i> <strong>Course Code:</strong> CS101</div>
+        <div><strong>Course Title:</strong> Data Structures</div>
+
+        <label>Rate the Notes:</label>
+        <div class="stars" id="starRating">
+          <i class="fas fa-star" onclick="rate(1)"></i>
+          <i class="fas fa-star" onclick="rate(2)"></i>
+          <i class="fas fa-star" onclick="rate(3)"></i>
+          <i class="fas fa-star" onclick="rate(4)"></i>
+          <i class="fas fa-star" onclick="rate(5)"></i>
+        </div>
+
+        <textarea 
+  placeholder="Any suggestions for improvement?" 
+  rows="10" 
+  cols="50"
+  style="resize: vertical; padding: 10px; border-radius: 8px; border: 1px solid #ccc; font-family: Arial, sans-serif;">
+</textarea>
+
+        <button class="submit-btn">Submit Feedback</button>
+      </div>
+    </div>
+
+    <!-- Add Subject Section -->
+    <div class="section" id="add">
+      <h2>📚 Add New Subject Request</h2>
+      <p style="margin-bottom: 20px;">Help us expand our library! Add your subject for review & inclusion.</p>
+
+      <input type="text" placeholder="Course Title (e.g., Operating Systems)">
+      <input type="text" placeholder="Course Code (e.g., CS205)">
+      <textarea placeholder="Brief Description about the subject and why to add."  rows="10" 
+  cols="50"
+  style="resize: vertical; padding: 10px; border-radius: 8px; border: 1px solid #ccc; font-family: Arial, sans-serif;"></textarea>
+
+      <button class="submit-btn">Add Request</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function goHome() {
+    window.location.href = 'index.html'; // Navigate to homepage
+  }
+
+  function showSection(sectionId) {
+    document.querySelectorAll('.section').forEach(sec => {
+      sec.classList.remove('active');
+    });
+    document.getElementById(sectionId).classList.add('active');
+  }
+
+  function rate(starCount) {
+    const stars = document.querySelectorAll('#starRating i');
+    stars.forEach((star, index) => {
+      if (index < starCount) {
+        star.classList.add('active');
+      } else {
+        star.classList.remove('active');
+      }
+    });
+  }
+
+  // Rating form submission
+  document.addEventListener('DOMContentLoaded', () => {
+    const ratingSubmitBtn = document.querySelector('.rate-content .submit-btn');
+    if (ratingSubmitBtn) {
+      ratingSubmitBtn.addEventListener('click', async () => {
+        const stars = document.querySelectorAll('#starRating i.active').length;
+        const feedback = document.querySelector('.rate-content textarea').value;
+
+        await fetch('/api/feedback', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            courseCode: 'CS101', // Replace dynamically if needed
+            rating: stars,
+            suggestion: feedback
+          })
+        });
+      });
+    }
+
+    // Subject suggestion form submission
+    const suggestionSubmitBtn = document.querySelector('#add .submit-btn');
+    if (suggestionSubmitBtn) {
+      suggestionSubmitBtn.addEventListener('click', async () => {
+        const title = document.querySelector('#add input[placeholder*="Course Title"]').value;
+        const code = document.querySelector('#add input[placeholder*="Course Code"]').value;
+        const reason = document.querySelector('#add textarea').value;
+
+        await fetch('/api/suggestions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            courseTitle: title,
+            courseCode: code,
+            reason: reason
+          })
+        });
+      });
+    }
+  });
+</script>
+
+
+</body>
+</html>

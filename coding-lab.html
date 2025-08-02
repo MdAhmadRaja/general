@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Languages</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    body {
+       margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #2f2f2f, #f5c542, #1a1a1a);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+    }
+    .container {
+      margin-top: 100px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 40px;
+      gap: 20px;
+    }
+    .subject-block {
+      background: #1e293b;
+      border-radius: 15px;
+      padding: 20px;
+      width: 250px;
+      box-shadow: 0 0 15px rgba(0, 255, 171, 0.3);
+      transition: 0.3s;
+    }
+    .subject-block:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 25px rgba(0, 255, 171, 0.5);
+    }
+    .subject-header {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #00ffab;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .panel-option {
+      display: flex;
+      align-items: center;
+      background: #334155;
+      padding: 10px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .panel-option:hover {
+      background: #475569;
+    }
+    .panel-option i {
+      margin-right: 10px;
+      color: #00ffab;
+    }
+    .panel-option span {
+      flex-grow: 1;
+    }
+    a.download-link {
+      text-decoration: none;
+      color: inherit;
+    }
+    .social-slider {
+      position: fixed;
+      top: 40%;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      padding: 10px;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(8px);
+      border-radius: 0 10px 10px 0;
+    }
+    .social-slider a {
+      color: white;
+      font-size: 1.2rem;
+      transition: color 0.3s;
+    }
+    .social-slider a:hover {
+      color: #00ffab;
+    }
+    .home-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      border: 2px solid #fff;
+      padding: 8px 16px;
+      border-radius: 30px;
+      color: #000;
+      font-weight: bold;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      z-index: 10;
+    }
+    .home-btn:hover {
+      background: #00ffab;
+      color: black;
+    }
+
+    .subject-block {
+  background: #1e293b;
+  border-radius: 15px;
+  padding: 20px;
+  width: 250px;
+  box-shadow: 0 0 10px rgba(0, 255, 171, 0.15);
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+  z-index: 1;
+}
+
+.subject-block:hover {
+  transform: scale(1.03);
+  box-shadow:
+    0 0 10px #00ffab,
+    0 0 20px #00ffab,
+    0 0 40px #00ffab,
+    0 0 80px #00ffab;
+  z-index: 2;
+}
+
+.a {
+  color: #fff;
+}
+  </style>
+</head>
+<body>
+  <section>
+    <!-- Left Social Slider -->
+    <div class="social-slider">
+      <a href="https://www.instagram.com/edu_nest_12/" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="www.linkedin.com/in/edu-nest12" target="_blank"><i class="fab fa-linkedin"></i></a>
+      <a href="#"><i class="fab fa-github"></i></a>
+      <a href="edunest.platform@gmail.com" target="_blank"><i class="fas fa-envelope"></i></a>
+      <a href="#"><i class="fas fa-phone"></i></a>
+    </div>
+
+    <!-- Right Home Button -->
+    <a href="index.html" class="home-btn"><i class="fas fa-arrow-left"></i> Go to Home</a>
+
+    <div class="container">
+      <!-- C Programming Block -->
+      <div class="subject-block">
+        <div class="subject-header">C Programming</div>
+        <div class="panel">
+          <a href="notes-codlab/c.zip" download class="download-link">
+            <div class="panel-option">
+              <i class="fas fa-book"></i>
+              <span class="a">Theory Notes</span>
+            </div>
+          </a>
+          <div class="panel-option">
+            <i class="fas fa-code"></i>
+            <span class="a">Code Notes</span>
+          </div>
+          <div class="panel-option">
+            <i class="fas fa-list"></i>
+            <span class="a">Assignments</span>
+          </div>
+          <div class="panel-option">
+            <i class="fas fa-keyboard"></i>
+            <span class="a">Practicals</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- C++ Programming Block -->
+      <div class="subject-block">
+        <div class="subject-header">C++ Programming</div>
+        <div class="panel">
+          <a href="notes-codlab/c++#.zip" download class="download-link">
+            <div class="panel-option">
+              <i class="fas fa-book"></i>
+              <span class="a">Theory Notes</span>
+            </div>
+          </a>
+          <div class="panel-option">
+            <i class="fas fa-code"></i>
+            <span class="a">Code Notes</span>
+          </div>
+          <div class="panel-option">
+            <i class="fas fa-list"></i>
+            <span class="a">Assignments</span>
+          </div>
+          <div class="panel-option">
+            <i class="fas fa-keyboard"></i>
+            <span class="a">Practicals</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Java Programming Block -->
+      <div class="subject-block">
+        <div class="subject-header">Java Programming</div>
+        <div class="panel">
+          <a href="notes-codlab/javaz.zip" download class="download-link">
+            <div class="panel-option">
+              <i class="fas fa-book"></i>
+              <span class="a">Theory Notes</span>
+            </div>
+          </a>
+          <div class="panel-option">
+            <i class="fas fa-code"></i>
+            <span class="a">Code Notes</span>
+          </div>
+          <div class="panel-option">
+            <i class="fas fa-list"></i>
+            <span class="a">Assignments</span>
+          </div>
+          <div class="panel-option">
+            <i class="fas fa-keyboard"></i>
+            <span class="a">Practicals</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Python Programming Block -->
+      <div class="subject-block">
+        <div class="subject-header">Python Programming</div>
+        <div class="panel">
+          <a href="notes-codlab/pythonz.zip" download class="download-link">
+            <div class="panel-option">
+              <i class="fas fa-book"></i>
+              <span class="a">Theory Notes</span>
+            </div>
+          </a>
+          <div class="panel-option">
+            <i class="fas fa-code"></i>
+            <span class="a">Code Notes</span>
+          </div>
+          <div class="panel-option">
+            <i class="fas fa-list"></i>
+            <span class="a">Assignments</span>
+          </div>
+          <div class="panel-option">
+            <i class="fas fa-keyboard"></i>
+            <span class="a">Practicals</span>
+          </div>
+        </div>
+      </div>
+    </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact-EduNext</title>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #800000, #2c2c2c);
+      color: white;
+    }
+
+    .contact-slider {
+      position: fixed;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      background-color: rgba(0, 0, 50, 0.5);
+      padding: 10px 8px;
+      border-top-right-radius: 10px;
+      border-bottom-right-radius: 10px;
+      z-index: 1000;
+    }
+
+    .contact-slider a {
+      color: #00b4d8;
+      margin: 15px 5px;
+      font-size: 22px;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .contact-slider a:hover {
+      color: #fff;
+      transform: scale(1.2);
+    }
+
+    .back-arrow {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      z-index: 1001;
+      font-size: 24px;
+      color: #00b4d8;
+      text-decoration: none;
+      transition: 0.3s ease;
+    }
+
+    .back-arrow:hover {
+      color: #fff;
+      transform: scale(1.2);
+    }
+
+    header {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: url('https://images.unsplash.com/photo-1587614382346-4ec1c5b80d5b?auto=format&fit=crop&w=1500&q=80') no-repeat center center/cover;
+      position: relative;
+      transition: filter 0.3s ease;
+    }
+
+    .form-container {
+      background: rgba(0, 0, 50, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      padding: 40px 60px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      z-index: 1;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .form-container h1 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      background: linear-gradient(90deg, #00b4d8, #0077b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .form-container input,
+    .form-container textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+
+    .form-container textarea {
+      resize: none;
+      height: 120px;
+    }
+
+    .form-container button {
+      padding: 12px 30px;
+      font-size: 16px;
+      background: transparent;
+      color: #00b4d8;
+      border: 2px solid #00b4d8;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 15px;
+    }
+
+    .form-container button:hover {
+      background: #00b4d8;
+      color: #fff;
+      box-shadow: 0 0 15px #00b4d8;
+    }
+
+    /* Custom Success Overlay */
+    .success-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      backdrop-filter: blur(6px);
+      background-color: rgba(0, 0, 0, 0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
+
+    .success-box {
+      background-color: #fff;
+      color: #222;
+      padding: 30px 40px;
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+      position: relative;
+    }
+
+    .success-box i {
+      font-size: 48px;
+      color: #28a745;
+      margin-bottom: 15px;
+    }
+
+    .success-box h2 {
+      margin-bottom: 10px;
+      font-size: 22px;
+    }
+
+    .success-box p {
+      font-size: 14px;
+      color: #444;
+    }
+
+    .success-box .close-btn {
+      margin-top: 20px;
+      color: #007bff;
+      cursor: pointer;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      transition: color 0.3s ease;
+    }
+
+    .success-box .close-btn i {
+      margin-right: 5px;
+    }
+
+    .success-box .close-btn:hover {
+      color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Back Arrow -->
+  <a href="index.html" class="back-arrow" title="Go back to homepage">
+    <i class="fas fa-arrow-left"></i>
+  </a>
+
+  <!-- Left contact slider -->
+  <div class="contact-slider">
+    <a href="https://www.instagram.com/edu_nest_12/" target="_blank" title="Instagram">
+      <i class="fab fa-instagram"></i>
+    </a>
+    <a href="www.linkedin.com/in/edu-nest12" target="_blank" title="LinkedIn">
+      <i class="fab fa-linkedin"></i>
+    </a>
+    <a href="https://github.com/yourprofile" target="_blank" title="GitHub">
+      <i class="fab fa-github"></i>
+    </a>
+    <a href="tel:+919999999999" title="Call Now">
+      <i class="fas fa-phone"></i>
+    </a>
+    <a href="mailto:edunest.platform@gmail.com" title="Send Email">
+      <i class="fas fa-envelope"></i>
+    </a>
+  </div>
+
+  <!-- Contact Form Section -->
+  <header id="main-content">
+    <div class="form-container">
+      <h1>Contact Us</h1>
+      <input type="email" id="email" placeholder="Enter your email address" required />
+      <textarea id="query" placeholder="Enter your feedback or query..." required></textarea>
+      <button onclick="submitForm()">Send Message</button>
+    </div>
+  </header>
+
+  <!-- Success Message Overlay -->
+  <div class="success-overlay" id="successOverlay">
+    <div class="success-box">
+      <i class="fas fa-check-circle"></i>
+      <h2>Message Sent Successfully!</h2>
+      <p>Our support team will resolve your query shortly.<br>Stay updated with us!</p>
+      <div class="close-btn" onclick="closeSuccess()">
+        <i class="fas fa-home"></i>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- JS -->
+<script>
+  function submitForm() {
+    const email = document.getElementById("email").value;
+    const query = document.getElementById("query").value;
+
+    if (!email || !query) {
+      alert("Please fill in both fields.");
+      return;
+    }
+
+    fetch('/api/contact', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ email, message: query })
+    })
+    .then(response => {
+      if (response.ok) {
+        document.getElementById("main-content").style.filter = "blur(6px)";
+        document.getElementById("successOverlay").style.display = "flex";
+      } else {
+        alert("Failed to send message. Please try again later.");
+      }
+    })
+    .catch(error => {
+      console.error('Error:', error);
+      alert("An error occurred while submitting the form.");
+    });
+  }
+
+  function closeSuccess() {
+    document.getElementById("main-content").style.filter = "none";
+    document.getElementById("successOverlay").style.display = "none";
+    document.getElementById("email").value = "";
+    document.getElementById("query").value = "";
+  }
+</script>
+
+
+  
+
+</body>
+</html>
+
